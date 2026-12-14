@@ -4,7 +4,8 @@
 
 Archived: v1.0.0, concept DOI 10.5281/zenodo.24415812, version DOI 10.5281/zenodo.24415813.
 
-Data and code accompanying the manuscript. Author: Jaiveer Bassi (independent researcher).
+Data and code accompanying the manuscript. Author: Jaiveer Bassi. Developed during the
+Stanford Undergraduate Research Fellowship, with topic guidance and feedback from a mentor.
 
 This repository contains the extraction sheet, the citation-coding sheet, and the scripts used to
 compute the power figures, verify the extracted values against source papers, and build the

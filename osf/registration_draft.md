@@ -1,7 +1,7 @@
 # OSF Secondary Data Preregistration — paste-ready draft
 
 Project: Reduced frontoparietal–visual connectivity in aphantasia
-Author: Jaiveer Bassi (independent researcher), jaiveerbassi@yahoo.com, ORCID 0009-0006-3633-3220
+Author: Jaiveer Bassi, jaiveerbassi@yahoo.com, ORCID 0009-0006-3633-3220
 Template: OSF "Secondary Data Preregistration"
 
 ## Before you submit — outstanding decisions
