@@ -74,4 +74,4 @@ reports row-by-row outcomes in Appendix C.
 ## Citation
 
 Bassi, J. (2026). *Reduced frontoparietal–visual connectivity in aphantasia: an audit of the
-imaging evidence and its citation record*. Manuscript in preparation.
+imaging evidence and its citation record*. Preprint, ResearchGate. https://doi.org/10.13140/RG.2.2.11061.64485
