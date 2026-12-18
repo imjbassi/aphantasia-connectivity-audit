@@ -1,4 +1,4 @@
-# Reduced frontoparietal–visual connectivity in aphantasia: an audit of the imaging evidence and its citation record
+# Reduced Frontoparietal-Visual Connectivity in Aphantasia: An Audit of the Imaging Evidence and Its Citation Record
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24415812.svg)](https://doi.org/10.5281/zenodo.24415812)
 
@@ -73,5 +73,5 @@ reports row-by-row outcomes in Appendix C.
 
 ## Citation
 
-Bassi, J. (2026). *Reduced frontoparietal–visual connectivity in aphantasia: an audit of the
-imaging evidence and its citation record*. Preprint, ResearchGate. https://doi.org/10.13140/RG.2.2.11061.64485
+Bassi, J. (2026). *Reduced Frontoparietal-Visual Connectivity in Aphantasia: An Audit of the
+Imaging Evidence and Its Citation Record*. Preprint, ResearchGate. https://doi.org/10.13140/RG.2.2.11061.64485
