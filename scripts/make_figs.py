@@ -1,4 +1,6 @@
 """Figure generation for the aphantasia imaging audit manuscript."""
+import os
+
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -105,6 +107,7 @@ ax2.set_ylabel("Smallest detectable effect ($d$)")
 ax2.set_title("(b) Effect size detectable at 80% power", loc="left")
 
 fig.tight_layout()
+os.makedirs("figs", exist_ok=True)
 fig.savefig("figs/fig1_power.pdf")
 fig.savefig("figs/fig1_power.png", dpi=220)
 plt.close(fig)
@@ -134,7 +137,7 @@ ax1.tick_params(axis="y", length=0)
 features = [
     ("Causal or mechanistic wording", 9, 15),
     ("Cites Fulford et al. for connectivity", 4, 11),
-    ("Labels the effect ``frontoparietal''", 6, 10),
+    ("Labels the effect \u201cfrontoparietal\u201d", 6, 10),
     ("Gives the sample size", 2, 10),
     ("Reports the null result", 0, 10),
 ]
