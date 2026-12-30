@@ -1,12 +1,30 @@
-"""Row-by-row verification of the manuscript's tables against downloaded sources."""
-import re, sys, pathlib
+"""Token-level screening of extracted table values against downloaded sources.
+
+Scope: the ``CHECKS`` dict below covers **10 source keys**, not every study in
+``data/extraction_studies.csv``. Nine of them are among the 19 extraction
+studies (keogh2018, keogh2020, milton2021, kay2022, dupont2024, monzel2024,
+liu2025, megla2025, boere2025) and the tenth is the Jin et al. (2024) review,
+which is not an extraction-sheet study. The remaining ten extraction studies
+have no token checks here.
+
+This is a screening tool, not verification of interpretation: a check passes
+when every listed token appears somewhere in the retrieved text, and generic
+tokens such as "16" or "23" are weak evidence on their own. The manuscript
+reports row-by-row outcomes in Appendix C.
+
+Usage:
+    python scripts/verify.py [--pdf-dir pdfs]
+"""
+import argparse
+import re
+import sys
+import pathlib
+
 import fitz
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
-def load(name):
-    p = pathlib.Path("pdfs") / name
+def load(name, pdf_dir=None):
+    p = pathlib.Path(pdf_dir if pdf_dir is not None else "pdfs") / name
     if p.suffix == ".xml":
         t = p.read_text(encoding="utf-8", errors="replace")
         t = re.sub(r"<[^>]+>", " ", t)
@@ -21,10 +39,13 @@ def load(name):
 CACHE = {}
 
 
-def text(key):
-    if key not in CACHE:
-        CACHE[key] = load(f"{key}.xml" if pathlib.Path("pdfs", f"{key}.xml").exists() else f"{key}.pdf")
-    return CACHE[key]
+def text(key, pdf_dir=None):
+    pdf_dir = pathlib.Path(pdf_dir if pdf_dir is not None else "pdfs")
+    cache_key = (str(pdf_dir), key)
+    if cache_key not in CACHE:
+        name = f"{key}.xml" if (pdf_dir / f"{key}.xml").exists() else f"{key}.pdf"
+        CACHE[cache_key] = load(name, pdf_dir)
+    return CACHE[cache_key]
 
 
 CHECKS = {
@@ -115,15 +136,56 @@ CHECKS = {
     ],
 }
 
-for study, checks in CHECKS.items():
-    print(f"\n=== {study} ===")
-    try:
-        t = text(study)
-    except Exception as exc:  # noqa: BLE001
-        print(f"  !! cannot load: {type(exc).__name__}")
-        continue
-    print(f"  ({len(t)//1000}k chars)")
+def evaluate_study(t, checks):
+    """Return one dict per check; a check passes only if all tokens are found."""
+    rows = []
+    lower = t.lower()
     for label, tokens in checks:
-        hits = [tok for tok in tokens if tok.lower() in t.lower()]
-        status = "OK  " if len(hits) == len(tokens) else "MISS"
-        print(f"  {status} {label:32s} found {hits} of {tokens}")
+        hits = [tok for tok in tokens if tok.lower() in lower]
+        rows.append(
+            {
+                "label": label,
+                "tokens": list(tokens),
+                "hits": hits,
+                "ok": len(hits) == len(tokens),
+            }
+        )
+    return rows
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pdf-dir",
+        default="pdfs",
+        help="Directory containing the downloaded <key>.pdf/.xml sources.",
+    )
+    args = parser.parse_args(argv)
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:  # pragma: no cover - e.g. redirected streams
+        pass
+
+    print(
+        f"Token screening for {len(CHECKS)} source keys "
+        "(9 of the 19 extraction studies plus the Jin et al. 2024 review)."
+    )
+    for study, checks in CHECKS.items():
+        print(f"\n=== {study} ===")
+        try:
+            t = text(study, args.pdf_dir)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  !! cannot load: {type(exc).__name__}")
+            continue
+        print(f"  ({len(t)//1000}k chars)")
+        for row in evaluate_study(t, checks):
+            status = "OK  " if row["ok"] else "MISS"
+            print(
+                f"  {status} {row['label']:32s} "
+                f"found {row['hits']} of {row['tokens']}"
+            )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

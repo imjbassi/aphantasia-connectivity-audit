@@ -1,4 +1,6 @@
 *.zip
 __pycache__/
 *.pyc
-
+figs/
+pdfs/
+.pytest_cache/

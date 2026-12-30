@@ -1,5 +1,7 @@
-matplotlib>=3.8
-scipy>=1.11
-PyMuPDF>=1.23
-pypdf>=4.0
-markdown-it-py>=3.0
+# Pinned dependencies for the scripts and the offline test suite. These are the
+# versions the scripts and tests were last run with. pypdf and markdown-it-py
+# were listed earlier but are not imported anywhere, so they are removed.
+numpy==2.4.2
+scipy==1.17.0
+matplotlib==3.10.8
+PyMuPDF==1.27.1

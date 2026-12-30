@@ -1,4 +1,4 @@
-﻿Data and code accompanying the manuscript "Reduced frontoparietal-visual connectivity in aphantasia: an audit of the imaging evidence and its citation record".
+Data and code accompanying the manuscript "Reduced frontoparietal-visual connectivity in aphantasia: an audit of the imaging evidence and its citation record".
 
 Contents:
 - data/extraction_studies.csv: 19 studies, sampling and group definition, with a verification-depth tag per row (full text, preprint, abstract only, not retrieved)
@@ -7,4 +7,5 @@ Contents:
 - osf/registration_draft.md: pre-registration plan for the resting-state reanalysis
 - scripts/: power figures, reference resolution, corpus download and value checking
 
-Licence: MIT for code, CC BY 4.0 for data.
+Licence: MIT for code (LICENSE); CC BY 4.0 for data, documentation, and the
+OSF registration (LICENSE-CC-BY-4.0). See LICENSING.md.
